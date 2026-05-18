@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>PLANNING- Nouvelle entrée</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+
+    <style>
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid #dbe3f1;
+            background-color: #ffffff !important;
+            color: #111827 !important;
+            margin-top: 8px;
+            transition: all .3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #9ca3af;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen text-gray-900">
+
+<!-- HEADER -->
+<div class="navbar bg-white/70 backdrop-blur-xl border-b border-gray-200">
+    <div class="flex-1 px-4">
+        <a href="{% url 'entry-list' %}" class="text-3xl font-black text-blue-700">
+            PLANNING
+        </a>
+    </div>
+</div>
+
+<!-- PAGE -->
+<div class="flex items-center justify-center p-6 lg:p-12">
+
+    <div class="w-full max-w-3xl">
+
+        <!-- TITLE -->
+        <div class="text-center mb-10">
+
+            <h1 class="text-4xl font-black text-gray-900">
+                Nouvelle entrée
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Ajoutez une activité à votre journal PLANNING
+            </p>
+
+        </div>
+
+        <!-- CARD -->
+        <div class="card bg-white shadow-xl border border-gray-100 rounded-2xl">
+
+            <div class="card-body">
+
+                <form method="post" enctype="multipart/form-data" class="space-y-6">
+
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="alert alert-error">
+                            {{ form.errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- SECTION 1 -->
+                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-4">
+                        <h3 class="font-semibold text-blue-700 mb-2">
+                            1. Classification de l’activité
+                        </h3>
+
+                        <label class="text-sm text-gray-600">Catégorie</label>
+                        {{ form.category }}
+
+                        <p class="text-xs text-gray-400 mt-2">
+                            Ex: Bug, Feature, Sprint, Blocage, Veille
+                        </p>
+                    </div>
+
+                    <!-- SECTION 2 -->
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
+
+                        <h3 class="font-semibold text-indigo-700 mb-2">
+                            2. Informations principales
+                        </h3>
+
+                        <label class="text-sm text-gray-600">Titre de l’activité</label>
+                        {{ form.title }}
+
+                        <p class="text-xs text-gray-400 mt-2">
+                            Résumez clairement ce que vous avez fait
+                        </p>
+
+                    </div>
+
+                    <!-- SECTION 3 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+
+                        <h3 class="font-semibold text-gray-700 mb-2">
+                            3. Détails et contexte
+                        </h3>
+
+                        <label class="text-sm text-gray-600">Description</label>
+                        {{ form.content }}
+
+                        <p class="text-xs text-gray-400 mt-2">
+                            Expliquez le problème, la solution ou l’avancement
+                        </p>
+
+                    </div>
+
+                    <!-- SECTION 4 -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-4">
+
+                        <h3 class="font-semibold text-gray-700 mb-2">
+                            4. Preuve (optionnel)
+                        </h3>
+
+                        <label class="text-sm text-gray-600">Capture d’écran</label>
+                        {{ form.screenshot }}
+
+                        <p class="text-xs text-gray-400 mt-2">
+                            Ajoutez une image si nécessaire
+                        </p>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button class="btn w-full h-14 rounded-xl border-none bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-base hover:scale-[1.02] transition-all shadow-lg">
+
+                        Enregistrer l’entrée
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>PLANNING- Connexion</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-white text-gray-900">
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- LEFT SIDE -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center relative bg-gradient-to-br from-blue-600 to-indigo-700 p-10 overflow-hidden">
+
+        <!-- background glow -->
+        <div class="absolute w-96 h-96 bg-white/20 rounded-full blur-3xl top-10 left-10"></div>
+        <div class="absolute w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl bottom-10 right-10"></div>
+
+        <div class="z-10 max-w-lg text-center lg:text-left">
+
+            <h1 class="text-6xl font-black tracking-tight text-white drop-shadow-lg">
+                PLANNING
+            </h1>
+
+            <p class="mt-6 text-2xl font-semibold text-white leading-snug">
+                Transformez vos journées de développement en un système clair et structuré.
+            </p>
+
+            
+
+            <div class="mt-6 flex flex-wrap gap-3 justify-center lg:justify-start">
+
+                <span class="px-3 py-1 bg-white/20 text-white rounded-full text-sm">
+                    Suivi intelligent
+                </span>
+
+                <span class="px-3 py-1 bg-white/20 text-white rounded-full text-sm">
+                    Traçabilité
+                </span>
+
+                <span class="px-3 py-1 bg-white/20 text-white rounded-full text-sm">
+                    Discipline
+                </span>
+
+            </div>
+
+            <div class="flex justify-center lg:justify-start">
+                <img 
+                    src="https://illustrations.popsy.co/gray/work-from-home.svg"
+                    class="w-96 drop-shadow-2xl"
+                    alt="illustration"
+                >
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-gray-50">
+
+        <div class="w-full max-w-md bg-white border border-gray-200 shadow-xl rounded-2xl p-8">
+
+            <div class="text-center mb-6">
+
+                <h2 class="text-3xl font-bold">
+                    Bon retour 
+                </h2>
+
+                <p class="text-gray-500 mt-2">
+                    Connectez-vous pour accéder à votre espace PLANNING
+                </p>
+
+            </div>
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+
+                <!-- Username -->
+                <div>
+                    <label class="text-sm text-gray-600">Nom d'utilisateur</label>
+                    <input 
+                        type="text"
+                        name="username"
+                        placeholder="ex: developer01"
+                        class="input input-bordered w-full bg-gray-50 border-gray-300 focus:border-blue-500"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label class="text-sm text-gray-600">Mot de passe</label>
+                    <input 
+                        type="password"
+                        name="password"
+                        placeholder="••••••••"
+                        class="input input-bordered w-full bg-gray-50 border-gray-300 focus:border-blue-500"
+                        required
+                    >
+                </div>
+
+                <!-- Button -->
+                <button class="btn w-full bg-blue-600 hover:bg-blue-700 text-white border-none">
+                    Se connecter
+                </button>
+
+            </form>
+
+            <div class="text-center mt-6 text-sm text-gray-500">
+                Pas encore de compte ?
+                <a href="{% url 'register' %}" class="text-blue-600 font-medium hover:underline">
+                    Créer un compte
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
